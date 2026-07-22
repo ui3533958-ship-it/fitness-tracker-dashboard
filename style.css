@@ -1,0 +1,369 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #0f172a;
+  font-family: system-ui, sans-serif;
+  color: #f8fafc;
+  display: flex;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+.dashboard-container {
+  width: 100%;
+  max-width: 550px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Metrics Dashboard Panel */
+.tracker-header {
+  background-color: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 16px;
+  padding: 24px;
+  text-align: center;
+}
+
+.tracker-header h1 {
+  font-size: 20px;
+  margin-bottom: 16px;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.metrics-summary {
+  display: flex;
+  gap: 16px;
+}
+
+.metric-box {
+  flex: 1;
+  background-color: #0f172a;
+  border: 1px solid #334155;
+  padding: 16px;
+  border-radius: 12px;
+}
+
+.metric-label {
+  display: block;
+  font-size: 12px;
+  color: #94a3b8;
+  margin-bottom: 4px;
+}
+
+.metric-value {
+  font-size: 28px;
+  font-weight: 700;
+  color: #38bdf8;
+}
+
+.unit {
+  font-size: 14px;
+  color: #64748b;
+}
+
+/* Input Styles */
+.form-section, .log-section {
+  background-color: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 16px;
+  padding: 24px;
+}
+
+h2 {
+  font-size: 16px;
+  margin-bottom: 16px;
+  color: #e2e8f0;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+input {
+  background-color: #0f172a;
+  border: 1px solid #334155;
+  color: #f8fafc;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+}
+
+input:focus {
+  border-color: #38bdf8;
+}
+
+#add-btn {
+  background-color: #38bdf8;
+  color: #0f172a;
+  font-weight: 600;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+#add-btn:hover {
+  background-color: #7dd3fc;
+}
+
+/* Food List Styles */
+ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+li {
+  background-color: #0f172a;
+  border: 1px solid #334155;
+  padding: 12px 16px;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+}
+
+.log-details {
+  color: #94a3b8;
+  font-size: 13px;
+}
+#clear-btn {
+  background-color: transparent;
+  color: #ef4444; /* Clean warning red */
+  border: 1px solid #ef4444;
+  font-weight: 600;
+  padding: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  width: 100%;
+  margin-top: 8px;
+  transition: all 0.2s;
+}
+
+#clear-btn:hover {
+  background-color: #ef4444;
+  color: #0f172a;
+}
+/* Container for the Food Name Input and Search AI Button */
+.input-row {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+    margin-bottom: 15px;
+}
+
+/* Make sure the input stretches nicely */
+#food-name {
+    flex: 1;
+    margin-bottom: 0 !important; /* Overrides default margin */
+}
+
+/* Premium Styling for the Search AI Button */
+#fetch-btn {
+    background-color: #1e293b; /* Sleek dark slate background */
+    color: #22d3ee;            /* Bright cyan text to match your "Add Food" button */
+    border: 2px solid #22d3ee; /* Solid cyan border */
+    padding: 0 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+    height: 100%;             /* Forces it to match the exact height of the input box */
+}
+
+#fetch-btn:hover {
+    background-color: #22d3ee; /* Inverts on hover: solid cyan background */
+    color: #0f172a;            /* Dark text on hover */
+    box-shadow: 0 0 12px rgba(34, 211, 238, 0.6); /* Cyan glow effect */
+}
+
+#fetch-btn:active {
+    transform: scale(0.98);
+}
+/* Custom Delete Button styling for each logged item */
+.delete-item-btn {
+    background-color: rgba(239, 68, 68, 0.1); /* Dark translucent red */
+    color: #f87171;                             /* Soft red text */
+    border: 1px solid rgba(239, 68, 68, 0.4);  /* Subtle red border */
+    padding: 6px 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.delete-item-btn:hover {
+    background-color: #ef4444;                  /* Solid red on hover */
+    color: #ffffff;                             /* White text on hover */
+    box-shadow: 0 0 8px rgba(239, 68, 68, 0.5); /* Soft red glow */
+}
+/* Progress Bar Track (The background box) */
+.progress-track {
+    width: 100%;
+    background-color: rgba(255, 255, 255, 0.05);
+    height: 8px;
+    border-radius: 4px;
+    margin-top: 10px;
+    overflow: hidden; /* Keeps the inner fill inside the rounded corners */
+}
+
+/* Base style for the moving fill line */
+.progress-fill {
+    height: 100%;
+    width: 0%; /* Starts at 0, JavaScript will animate this */
+    border-radius: 4px;
+    transition: width 0.4s ease-out; /* Smooth slide animation when logging food */
+}
+
+/* Cyber Neon Colors & Glow Effects */
+.cyan-glow {
+    background-color: #22d3ee;
+    box-shadow: 0 0 8px rgba(34, 211, 238, 0.5);
+}
+
+.protein-glow {
+    background-color: #3b82f6; /* Premium Blue */
+    box-shadow: 0 0 8px rgba(59, 130, 246, 0.5);
+}
+
+.carbs-glow {
+    background-color: #a855f7; /* Purple */
+    box-shadow: 0 0 8px rgba(168, 85, 247, 0.5);
+}
+
+.fats-glow {
+    background-color: #f59e0b; /* Amber/Yellow Gold */
+    box-shadow: 0 0 8px rgba(245, 158, 11, 0.5);
+}
+/* Container for the numbers inside each card */
+.metric-numbers {
+    display: flex;
+    flex-direction: column; /* Stacks the target cleanly below your massive current number */
+    align-items: center;
+    justify-content: center;
+    margin: 8px 0;
+}
+
+/* Your big prominent current numbers */
+.metric-value {
+    font-size: 1.8rem;
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+/* Subtle, clean styling for your target goals underneath */
+.metric-goal {
+    font-size: 0.85rem;
+    color: #9ca3af; /* Clean gray text color */
+    margin-top: 4px;
+    font-weight: 500;
+}
+/* Custom User Target Settings Panel */
+.settings-panel {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 15px;
+    margin: 15px auto 25px auto;
+    max-width: 500px;
+}
+
+.settings-panel h4 {
+    margin: 0 0 12px 0;
+    color: #e2e8f0;
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.settings-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.setting-field {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.setting-field label {
+    font-size: 0.75rem;
+    color: #9ca3af;
+    margin-bottom: 4px;
+}
+
+.setting-field input {
+    width: 100%;
+    background: #1e293b;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    padding: 6px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    text-align: center;
+}
+
+#save-goals-btn {
+    width: 100%;
+    background: transparent;
+    color: #22d3ee;
+    border: 1px solid #22d3ee;
+    padding: 8px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+#save-goals-btn:hover {
+    background: rgba(34, 211, 238, 0.1);
+    box-shadow: 0 0 10px rgba(34, 211, 238, 0.3);
+}
+/* Header Title Layout */
+.header-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 10px;
+}
+
+/* Premium Sleek Gear Button */
+.gear-btn {
+    background: transparent;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    user-select: none;
+}
+
+.gear-btn:hover {
+    transform: rotate(45deg);
+}
+
+/* Utility Class to Hide Elements */
+.settings-panel.hidden {
+    display: none;
+}

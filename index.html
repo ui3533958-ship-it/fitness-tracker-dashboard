@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fitness Tracker Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="dashboard-container">
+        <header class="tracker-header">
+            <div class="header-title-row">
+                <h1>Fitness Tracker</h1>
+                <button id="toggle-settings-btn" class="gear-btn" title="Toggle Settings">⚙️</button>
+            </div>
+            
+            <!-- NEW: Dynamic Target Settings Panel -->
+            <div class="settings-panel">
+                <h4>🎯 Set Your Daily Targets</h4>
+                <div class="settings-row">
+                    <div class="setting-field">
+                        <label>Calories (kcal)</label>
+                        <input type="number" id="goal-calories-input" value="2700">
+                    </div>
+                    <div class="setting-field">
+                        <label>Protein (g)</label>
+                        <input type="number" id="goal-protein-input" value="160">
+                    </div>
+                    <div class="setting-field">
+                        <label>Carbs (g)</label>
+                        <input type="number" id="goal-carbs-input" value="300">
+                    </div>
+                    <div class="setting-field">
+                        <label>Fats (g)</label>
+                        <input type="number" id="goal-fats-input" value="75">
+                    </div>
+                </div>
+                <button id="save-goals-btn">Update Dashboard Targets</button>
+            </div>
+
+            <div class="metrics-summary">
+                <!-- Keep your metric-boxes exactly the same as they are right now! -->
+
+           <div class="metrics-summary">
+    <!-- Calories Box -->
+    <div class="metric-box">
+        <span class="metric-label">Total Calories</span>
+        <div class="metric-numbers">
+            <span id="total-calories" class="metric-value">0</span>
+            <span id="target-calories-display" class="metric-goal">/ 2700 kcal</span>
+        </div>
+        <div class="progress-track">
+            <div id="bar-calories" class="progress-fill cyan-glow"></div>
+        </div>
+    </div>
+    
+    <!-- Protein Box -->
+    <div class="metric-box">
+        <span class="metric-label">Total Protein</span>
+        <div class="metric-numbers">
+            <span id="total-protein" class="metric-value">0</span>
+            <span id="target-protein-display" class="metric-goal">/ 160g</span>
+        </div>
+        <div class="progress-track">
+            <div id="bar-protein" class="progress-fill protein-glow"></div>
+        </div>
+    </div>
+
+    <!-- Carbs Box -->
+    <div class="metric-box">
+        <span class="metric-label">Total Carbs</span>
+        <div class="metric-numbers">
+            <span id="total-carbs" class="metric-value">0</span>
+            <span id="target-carbs-display" class="metric-goal">/ 300g</span>
+        </div>
+        <div class="progress-track">
+            <div id="bar-carbs" class="progress-fill carbs-glow"></div>
+        </div>
+    </div>
+
+    <!-- Fats Box -->
+    <div class="metric-box">
+        <span class="metric-label">Total Fats</span>
+        <div class="metric-numbers">
+            <span id="total-fats" class="metric-value">0</span>
+            <span id="target-fats-display" class="metric-goal">/ 75g</span>
+        </div>
+        <div class="progress-track">
+            <div id="bar-fats" class="progress-fill fats-glow"></div>
+        </div>
+    </div>
+</div>
+            </header>
+
+        <section class="form-section">
+            <h2>Log Logged Meal</h2>
+           <div class="input-group">
+    <!-- Updated row wrapper for food input and search button -->
+    <div class="input-row">
+        <input type="text" id="food-name" placeholder="e.g., Greek Yogurt / Eggs">
+        <button id="fetch-btn" type="button">Search AI</button>
+    </div>
+    
+    <input type="number" id="calories-input" placeholder="Calories (kcal)">
+    <input type="number" id="protein-input" placeholder="Protein (g)">
+    <input type="number" id="carbs-input" placeholder="Carbs (g)">
+    <input type="number" id="fats-input" placeholder="Fats (g)">
+    
+    <button id="add-btn">Add Food</button>
+    <button id="clear-btn">Clear All Data</button>
+</div>
+        </section>
+
+        <section class="log-section">
+            <h2>Today's Food Log</h2>
+            <ul id="food-list">
+                </ul>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
